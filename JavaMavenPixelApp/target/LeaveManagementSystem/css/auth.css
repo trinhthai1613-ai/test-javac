@@ -1,0 +1,273 @@
+/* ==========================================
+   AUTHENTICATION PAGES STYLES
+   Login and Register Pages with GIF Background
+   ========================================== */
+
+/* Auth Page Layout */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Pixel Background with GIF */
+.pixel-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.pixel-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Initial Buttons Container */
+.initial-buttons {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.initial-buttons.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.initial-buttons .pixel-btn {
+    min-width: 200px;
+    padding: 16px 32px;
+    font-size: 12px;
+}
+
+/* Auth Container (Forms) */
+.auth-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    width: 90%;
+    max-width: 500px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.auth-container.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: var(--pixel-danger);
+    color: white;
+    border: 3px solid var(--pixel-danger);
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: transparent;
+    color: var(--pixel-danger);
+}
+
+/* Auth Box */
+.auth-box {
+    background: rgba(44, 62, 80, 0.95);
+    backdrop-filter: blur(10px);
+    border: 4px solid var(--pixel-primary);
+    padding: 32px;
+    animation: slideInScale 0.5s ease;
+}
+
+@keyframes slideInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Auth Title */
+.pixel-title {
+    text-align: center;
+    color: var(--pixel-primary);
+    font-size: 18px;
+    margin-bottom: 24px;
+    text-shadow: 2px 2px 0 var(--pixel-shadow);
+}
+
+/* Auth Form */
+.auth-form {
+    margin-top: 24px;
+}
+
+.auth-form .form-group {
+    margin-bottom: 24px;
+}
+
+.auth-form .pixel-input {
+    background: rgba(26, 26, 46, 0.8);
+    border-color: var(--pixel-border);
+}
+
+.auth-form .pixel-input:focus {
+    border-color: var(--pixel-primary);
+    background: rgba(26, 26, 46, 0.95);
+}
+
+/* Auth Footer */
+.auth-footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 9px;
+}
+
+.auth-footer p {
+    color: var(--pixel-light);
+}
+
+.pixel-link {
+    color: var(--pixel-primary);
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.pixel-link:hover {
+    color: var(--pixel-secondary);
+}
+
+/* Register Form Additional Styles */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .auth-container {
+        width: 95%;
+        max-width: none;
+    }
+    
+    .auth-box {
+        padding: 24px;
+    }
+    
+    .pixel-title {
+        font-size: 14px;
+    }
+    
+    .initial-buttons .pixel-btn {
+        min-width: 160px;
+        font-size: 10px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Smooth Form Transitions */
+.auth-form input,
+.auth-form select,
+.auth-form button {
+    transition: all 0.3s ease;
+}
+
+/* Input Focus Effect */
+.auth-form .pixel-input:focus {
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+}
+
+/* Button Hover Effect */
+.auth-form .pixel-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--pixel-shadow);
+}
+
+.auth-form .pixel-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Error and Success Messages */
+.pixel-alert {
+    animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Loading State */
+.auth-form.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.auth-form.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--pixel-border);
+    border-top-color: var(--pixel-primary);
+    animation: spin 1s linear infinite;
+}
+
+/* Text Content */
+.pixel-text {
+    font-size: 10px;
+    line-height: 1.8;
+    color: var(--pixel-light);
+    margin-bottom: 20px;
+    text-align: center;
+}
